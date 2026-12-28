@@ -1,0 +1,72 @@
+# Science research drafts
+
+Proposed analytical results and reproducible checks in mathematical physics, by Blake Stone.
+
+Each project asks one concrete question about what a measurement can or cannot reveal, or
+what a physical design can or cannot achieve, and answers it for a stated model. Every
+project ships its manuscripts, editable sources and the scripts that check its numbers.
+
+## Status of everything here
+
+Read this before citing anything.
+
+- **AI-assisted.** The arguments, manuscripts and checks were developed with AI research agents.
+- **Not peer reviewed.** No result has been reviewed by an outside specialist or submitted to a journal.
+- **No machine-checked proofs.** There is no Lean or other formal verification in this repository.
+- **Models, not experiments.** Results concern the stated mathematical models. Nothing here is a laboratory or observational claim.
+- **Priority is provisional.** Literature searches were done, but an earlier result may exist.
+
+A passing script confirms the arithmetic it tests. It does not prove a theorem about every case.
+
+## Projects
+
+| Project | Question | Start with |
+|---|---|---|
+| [Black-hole optics](black-hole-optics/README.md) | Can a distant observer recover a horizon's area from every classical light pulse sent in and every field that returns? Proposed answer for static spherical systems with transparent gravitating matter: no. | [40-page paper](black-hole-optics/v1/What-light-cannot-tell-us.pdf) |
+| [Hidden heat](hidden-heat/README.md) | How much can boundary readings say about the hottest point inside a conducting body? Includes designs where better conduction raises the peak. | [Illustrated overview](hidden-heat/finite-designs/overview/Heat-and-hot-spots.pdf) |
+| [Periodic chains](periodic-chains/README.md) | Can a periodic chain of springs and masses be reconstructed from its vibration spectrum alone? | [Unmarked chains paper](periodic-chains/unmarked/Unmarked-chains.pdf) |
+| [Quantum transport](quantum-transport/README.md) | What limits the power, efficiency and heat leakage of ideal thermoelectric engines, and what can be seen from outside the device? | [One-page brief](quantum-transport/2026-12-20-steady-emulation/Brief.pdf) |
+| [Time-dependent heat](time-dependent-heat/README.md) | Can a two-dimensional flow between plates carry heat as well as a three-dimensional one at the same power budget? Proposed answer: yes, up to constant factors. | [Seven-page proof](time-dependent-heat/moving-squares.pdf) |
+| [Computational time](computational-time/README.md) | Which interiors can be identified from eigenvalue curves, single tones and low-frequency scattering, and which cannot? | [Release 10](computational-time/v10/README.md) |
+| [Compress physics](compress-physics/README.md) | How short is the shortest program that reproduces a table of measured quantities? Current record: 2,549 nuclear masses in 20,197 bits. This one is computational evidence, with no theorem. | [Checkpoint](compress-physics/CHECKPOINT-2026-12-17.md) |
+
+[Observable data and hidden structure](observability-20261227/README.md) is a cross-project
+reading guide from 27 December 2026 that links the heat and vibration work with two
+related results in the mathematics repository.
+
+## How a project is laid out
+
+- `README.md` states the question, the claimed result and its scope.
+- `CHECKPOINT-*.md` records what was checked on that date, what failed and what is still open.
+- `*.pdf` with matching `*.tex` are the manuscripts.
+- `*.py` scripts and their recorded `*.txt` outputs are the checks.
+- Dated folders such as `2026-12-27-observability/` are follow-ups. Later ones supersede earlier ones where they say so.
+
+## Running the checks
+
+The checks are plain Python scripts. Run one from its own folder and compare the output
+with the recorded text file next to it:
+
+```sh
+cd observability-20261227
+python3 verify.py
+```
+
+Many scripts need `numpy`, `scipy` or `mpmath` (`pip install numpy scipy mpmath`).
+
+## History
+
+This repository was split out of [blakestone-x/math](https://github.com/blakestone-x/math)
+on 27 December 2026 with its commit history intact. Links that pin a `blakestone-x/math`
+commit still resolve to the snapshot they were written against.
+
+## Feedback
+
+Corrections, counterexamples and pointers to earlier work are welcome as
+[issues](https://github.com/blakestone-x/science/issues). A found error will be recorded
+in the affected project.
+
+## License and citation
+
+Apache-2.0, see [LICENSE](LICENSE). To cite a result, cite the individual manuscript and
+the exact commit, together with the original sources that manuscript credits.

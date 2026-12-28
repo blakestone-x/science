@@ -9,8 +9,8 @@ Status throughout this collection is proposed proof or explicitly identified com
 |---|---|
 | [Inverse heat flow](../hidden-heat/README.md) | Exact equivalence on networks, [radial shells](../hidden-heat/shell/README.md) and a tensor box. [Local increases](../hidden-heat/geometric-bounds/local-increase.md) can raise the peak while lowering the average. [Thin contacts](../hidden-heat/thin-domains/README.md) give approximate agreement. |
 | [Periodic vibration](../periodic-chains/README.md) | [All odd prime powers](../periodic-chains/phase-recovery/README.md) and additional cases, resolving earlier prime-cube examples. The unrestricted affine law is still open. |
-| [Sphere rigidity](../../Geometry/Hard-Sphere-Rigidity-20261227/README.md) | Matching orders with slack and controlled near contacts. The role of near contacts without any clearance condition remains unresolved. |
-| [Fragile power domination](../../Graph-Theory/Fragile-Power-Domination-20261227/README.md) | Changes of optimal placement and a failure-dependence obstruction. The number of optimal regimes at higher degree remains unresolved. |
+| [Sphere rigidity](https://github.com/blakestone-x/math/blob/main/Geometry/Hard-Sphere-Rigidity-20261227/README.md) | Matching orders with slack and controlled near contacts. The role of near contacts without any clearance condition remains unresolved. |
+| [Fragile power domination](https://github.com/blakestone-x/math/blob/main/Graph-Theory/Fragile-Power-Domination-20261227/README.md) | Changes of optimal placement and a failure-dependence obstruction. The number of optimal regimes at higher degree remains unresolved. |
 
 The [original illustrated note](baseline/Discovery-notes.pdf) and [early checks](baseline/README.md) describe the starting models. The later papers supersede their lists of open questions where stated. Source references and assumptions are in the individual manuscripts.
 
