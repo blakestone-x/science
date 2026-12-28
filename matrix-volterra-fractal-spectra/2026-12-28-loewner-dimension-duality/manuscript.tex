@@ -1,0 +1,308 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\Id}{I_m}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\title{Fractal-to-atomic interconversion for noncommuting matrix Volterra spectra}
+\author{}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\Lambda$ be a compactly supported positive $m\times m$ matrix measure with two-sided Ahlfors bounds in Loewner order of exponent $0<d<1$. We determine the representing measure of the reciprocal of its matrix Herglotz transform with arbitrary Hermitian constant and positive semidefinite linear terms. Every bounded complementary gap contains exactly $m$ zero multiplicities, and all spectral weight is atomic at these and finitely many exterior zeros. Individual residues are comparable to the $(2-d)$th power of the gap length on their ranges. A uniform frame argument shows that their sum on each gap is comparable in Loewner order to that power times the identity, even when the residues do not commute or roots coalesce. The resulting reciprocal measure has two-sided local mass of exponent $2-d$ at every point of the original fractal, in every vector direction. This yields sharp-order trace-mass truncation rates and complementary long-time power laws for matrix Laplace kernels. We give exact exterior multiplicity counts, including singular affine coefficients, and the associated matrix Volterra interconversion. The scope is finite matrix dimension and uniformly full-rank Ahlfors data, not arbitrary singular-continuous matrix measures.
+\end{abstract}
+
+\section{Setting and result}
+Darrow and Stepaniants \cite{DS} developed interconversion for scalar Volterra equations and in their Section 10 identified matrix kernels and explicit formulas for singular-continuous spectra as directions for further work. Their Theorem 4.10 has a discrete-zero-set hypothesis which does not cover the perfect nowhere-dense supports considered here. The scalar case of the fractal reciprocal spectral result is already known: Withanachchi \cite{W} gives the exact reciprocal expansion, central gap poles, residue comparison and upper local mass in Section 4, together with gap geometry in Section 2. We use the same Ahlfors geometry but treat a genuinely matrix-valued noncommuting setting. Matrix Herglotz representation, reciprocal matrix transforms, matrix Clark measures, finite-rank spectral perturbation and CM convolution inversion are established methods \cite{GT,LT,LMT,H}. We claim no novelty for these general mechanisms, for the scalar result, or for unrestricted matrix-valued singular-continuous measures.
+
+For a positive matrix measure on $\RR$, positivity means that every Borel set has a positive semidefinite matrix mass; countable additivity is entrywise. Its support is that of its scalar trace measure. Throughout, $A\preceq B$ denotes Loewner order on Hermitian matrices. For scalar positive functions $a,b$, $a\asymp b$ means comparability by fixed positive constants, not an asymptotic ratio. Write $A\asymp_L f\Id$ for two-sided positive scalar multiples of $f\Id$ in Loewner order.
+
+Let $\Lambda$ be a finite positive $m\times m$ matrix measure with compact support $K$, diameter $D>0$, $L=\min K$, $U=\max K$. Suppose that for fixed $0<d<1$ and $0<c\leq C$,
+\begin{equation}\label{ahlfors}
+ c \rho^d\Id\preceq \Lambda([x-\rho,x+\rho])
+ \preceq C\rho^d\Id\qquad(x\in K,\ 0<\rho\le D).
+\end{equation}
+In particular $M_0=\Lambda(\RR)$ is positive definite. Write $M_j=\int t^j\,d\Lambda(t)$. Let $C_1\succeq0$, $C_0=C_0^*$ be fixed $m\times m$ matrices. No commutativity hypotheses are imposed. Set
+\begin{equation}\label{FG}
+ F(z)=C_1z+C_0+\int\frac{d\Lambda(t)}{t-z},\quad
+ G(z)=-\pi^2F(z)^{-1},\qquad \im z>0.
+\end{equation}
+On the real complement of $K$, the integral extends analytically.
+
+\begin{theorem}\label{main}
+There exist $Z_1\succeq0$, $Z_0=Z_0^*$ and a positive finite compactly supported matrix measure $\mathcal M$ such that
+\begin{equation}\label{rep}
+ G(z)=Z_1z+Z_0+\int\frac{d\mathcal M(t)}{t-z}.
+\end{equation}
+The measure is purely atomic and $\mathcal M(K)=0$. More precisely:
+\begin{enumerate}
+\item In each bounded complementary gap $I=(a,b)$ of length $\ell$, there are between $1$ and $m$ distinct real zeros $\alpha$ of $\det F$, with
+\[
+ \sum_{\alpha\in I:\det F(\alpha)=0}\dim\ker F(\alpha)=m .
+\]
+At each zero, let $P_\alpha$ project orthogonally onto $\ker F(\alpha)$. Its mass is exactly
+\begin{equation}\label{residue}
+ B_\alpha=\pi^2P_\alpha
+       \bigl[(P_\alpha F'(\alpha)P_\alpha)|_{\operatorname{ran}P_\alpha}\bigr]^{-1}
+       P_\alpha ,
+\end{equation}
+where the compressed inverse is extended by zero. The kernel dimensions are the determinant zero multiplicities. These are all atoms in the gap.
+\item Put $r=\rk C_1$, $\mathcal H_0=\ker C_1$ and $D_0=(P_{\mathcal H_0}C_0)|_{\mathcal H_0}$. The total ranks of exterior atoms to the left of $L$ and right of $U$ are
+\[
+ r+n_-(D_0),\qquad r+n_+(D_0),
+\]
+where $n_\pm$ count strictly positive or negative eigenvalues. Every exterior atom obeys \eqref{residue}.
+\item There is $\eta\in(0,1/2)$ independent of the gap with $\alpha\in[a+\eta\ell,b-\eta\ell]$ for every gap zero. Uniformly over bounded gaps,
+\[
+ c_2\ell^{2-d}P_\alpha\preceq B_\alpha\preceq C_2\ell^{2-d}P_\alpha,\qquad
+ \mathcal M(I)=\sum_{\alpha\in I}B_\alpha\asymp_L\ell^{2-d}\Id .
+\]
+\item Uniformly over $x\in K$ and sufficiently small $\rho>0$,
+\begin{equation}\label{localdual}
+ \mathcal M([x-\rho,x+\rho])\asymp_L\rho^{2-d}\Id.
+\end{equation}
+If $N(\varepsilon)$ counts distinct bounded-gap atoms with $\tr B_\alpha\ge\varepsilon$, then
+\[
+ N(\varepsilon)\asymp\varepsilon^{-d/(2-d)}.
+\]
+For decreasingly ordered trace masses $\beta_{(j)}$, this gives
+\[
+ \beta_{(j)}\asymp j^{-(2-d)/d},\qquad
+ \sum_{j>n}\beta_{(j)}\asymp n^{-2(1-d)/d}.
+\]
+\end{enumerate}
+Constants may depend on $m$, the Ahlfors data, $K$ and the two affine matrices.
+\end{theorem}
+
+The two-sided estimate \eqref{localdual} holds in every vector direction at every point of $K$, although $\mathcal M$ is atomic and assigns $K$ itself mass zero. It is not a claim about the almost-everywhere dimension of the atomic measure. The reduced trace-mass tail is optimal among deletions keeping $n$ existing internal atoms, not among arbitrary signed or retuned approximants.
+
+\section{Analytic inversion, multiplicities and residue bounds}
+First extend the upper bound in \eqref{ahlfors} to arbitrary centers and all positive radii, adjusting $C$: enlarge a ball meeting $K$ to twice its radius centered in $K$, and use the finite total mass for large radii. A dyadic shell estimate then gives, if $E\subset K$ is at distance at least $\delta>0$ from $x$ and $p>d$,
+\begin{equation}\label{shell}
+ 0\preceq\int_E |t-x|^{-p}\,d\Lambda(t)
+ \preceq C_p\delta^{d-p}\Id .
+\end{equation}
+Indeed each shell with distances in $[2^k\delta,2^{k+1}\delta)$ contributes at most
+$C(2^k\delta)^{-p}(2^{k+1}\delta)^d\Id$, and the geometric sum converges. For signed scalar integrands dominated by the displayed positive kernel, the same upper bound holds for their matrix operator norm.
+
+For $z=x+iy$, $y>0$,
+\[
+ \im F(z)=yC_1+\int\frac{y\,d\Lambda(t)}{(t-x)^2+y^2}\succ0 .
+\]
+Thus $F$ is invertible and $\im G=\pi^2F^{-*}(\im F)F^{-1}\succ0$.
+Classical matrix Herglotz representation (or scalar representation of $v^*Gv$ followed by polarization) gives a positive matrix measure $\mathcal M$ with
+$\int(1+t^2)^{-1}\tr d\mathcal M(t)<\infty$, initially with the usual regularized integral. On each complementary interval of $K$,
+\begin{equation}\label{fd}
+ F'(x)=C_1+\int(t-x)^{-2}d\Lambda(t)\succ0 .
+\end{equation}
+Where $F$ is invertible, $G$ is analytically continuable and Hermitian on real points, so the representing measure there is zero by scalar Stieltjes inversion and polarization.
+
+At any real zero $\alpha$ in the complement, split into the kernel of $F(\alpha)$ with projection $P$, and its orthogonal complement with projection $Q$. The complementary block $QF(z)Q$ is invertible locally on its range. The Schur complement on the kernel is
+\[
+ PFP-PFQ(QFQ)^{-1}QFP=(z-\alpha)(PF'(\alpha)P)|_{\operatorname{ran}P}
+       +O((z-\alpha)^2).
+\]
+Here the cross blocks vanish at $\alpha$, and the first-order coefficient is positive definite by \eqref{fd}. Hence the determinant zero has multiplicity $\rk P$, and $F^{-1}$ has a simple pole with coefficient
+$P[(PF'(\alpha)P)|_{\operatorname{ran}P}]^{-1}P/(z-\alpha)$, with regular remainder. This proves \eqref{residue}, with the sign from $(\alpha-z)^{-1}$ in the representing measure.
+
+We next exclude mass on the fractal itself. For $x\in K$ and $0<y\le D$,
+\[
+ \im F(x+iy)\succeq (2y)^{-1}\Lambda([x-y,x+y])
+ \succeq (c/2)y^{d-1}\Id.
+\]
+Every unit $v$ obeys $\|Fv\|\geq |v^*Fv|\geq(c/2)y^{d-1}$, giving
+$\norm{G}\le 2\pi^2y^{1-d}/c$. The positive Herglotz representation implies
+\begin{equation}\label{upper}
+ \mathcal M([x-y,x+y])\preceq2y\im G(x+iy)
+ \preceq (4\pi^2/c)y^{2-d}\Id.
+\end{equation}
+A maximal $y$-separated net of $K$ has $O(y^{-d})$ points by disjoint small balls and the lower bound of any fixed scalar measure $v^*\Lambda v$ for a unit vector $v$. Its $y$-balls cover $K$. Summing \eqref{upper} gives
+$\tr\mathcal M(K)=O(y^{2-2d})\to0$, so $\mathcal M(K)=0$. This excludes continuous as well as atomic mass on $K$.
+
+\subsection*{Internal zeros}
+The eigenvalues of a Hermitian matrix function satisfying \eqref{fd}, in ordered list and with multiplicities, increase strictly along every complementary interval. This follows from integrating the positive definite derivative on any closed subinterval and applying the min-max principle. At the left endpoint of a bounded gap, for $x=a+\delta$, $0<\delta<\ell/2$, the contribution of $[a-\delta,a]$ is at most $-(c/2)\delta^{d-1}\Id$ by \eqref{ahlfors}, while positive contributions from $t\ge b$ are at most $C'_1(\ell-\delta)^{d-1}\Id$ by \eqref{shell}. Thus $F(a+)\to-\infty$ in Loewner order. The mirror argument gives $F(b-)\to+\infty$. All $m$ ordered eigenvalues cross zero exactly once, including possible simultaneous crossings counted by kernel rank.
+
+The same estimate gives a uniform central subinterval: if $H_*=\sup_{[L,U]}\norm{C_1x+C_0}$, then
+\[
+ F(a+\delta)\preceq
+ \ell^{d-1}\big[H_*D^{1-d}-(c/2)(\delta/\ell)^{d-1}
+                 +C'_1 2^{1-d}\big]\Id .
+\]
+Choose $\eta\in(0,1/2)$ making this bracket negative when $\delta/\ell\le\eta$. At the other endpoint the opposite sign holds. Thus all crossings lie in $[a+\eta\ell,b-\eta\ell]$. On this central interval the shell bound with $p=2$ gives the derivative upper bound $C_5\ell^{d-2}\Id$, and the mass of the radius-$\ell$ ball at $a$ gives the lower bound $(c/4)\ell^{d-2}\Id$, since distances there are at most $2\ell$. Compression and inversion give the individual matrix residue estimates.
+
+\subsection*{Exterior zeros, including singular affine terms}
+The same endpoint reasoning gives $F(L-)\to+\infty$ and $F(U+)\to-\infty$ in Loewner order. To count roots at large distances use
+\[
+ F(x)=xC_1+C_0-x^{-1}M_0+O(x^{-2}).
+\]
+Split into $\mathcal H_1=\operatorname{ran}C_1$, $\mathcal H_0=\ker C_1$. The $11$ block is invertible for large $|x|$, with sign $x$ and inverse $x^{-1}A^{-1}+O(x^{-2})$, where $A=C_1|_{\mathcal H_1}$. The remaining Schur complement on $\mathcal H_0$ is
+\[
+ D_0-x^{-1}N+O(x^{-2}),\qquad
+ N=(M_0)_{00}+(C_0)_{01}A^{-1}(C_0)_{10}\succ0 .
+\]
+The second term is omitted when $\mathcal H_1=0$. Congruence by block elimination preserves inertia. Split the last complement into the invertible subspace of $D_0$ and $\mathcal H_Z=\ker D_0$. The invertible block keeps the inertia of the corresponding restriction of $D_0$; its Schur complement on $\mathcal H_Z$ equals
+$-x^{-1}N_Z+O(x^{-2})$, $N_Z=(P_ZNP_Z)|_{\mathcal H_Z}\succ0$.
+Cross blocks here are $O(x^{-1})$, which contribute only $O(x^{-2})$. Empty blocks are omitted. Accordingly at large negative $x$ exactly $r+n_-(D_0)$ eigenvalues are negative; at large positive $x$ exactly $r+n_+(D_0)$ are positive. Strict monotonicity and the endpoint limits give exactly the exterior multiplicities in the theorem.
+
+This also rules out roots outside a fixed finite radius. Since the bounded-gap atoms lie in $[L,U]$, all identified atoms lie in a compact interval. Together with $\mathcal M(K)=0$ and Herglotz integrability, this proves compact support and finiteness. The regularization constant can be absorbed into $Z_0$, giving \eqref{rep}.
+
+\section{Uniform full-matrix gap mass}
+Individual residue comparisons do not alone give a strictly positive full-matrix lower bound: distinct pole kernels need not be Euclidean orthogonal. We now prove a uniform frame estimate.
+
+For a bounded gap $I=(a,b)$ of length $\ell$, define
+\[
+ H_I(u)=\ell^{1-d}F(a+\ell u),\qquad
+ J=[\eta/2,1-\eta/2].
+\]
+On $J$ the norms of $H_I,H_I',H_I''$ are bounded uniformly in $I$ by \eqref{shell} with $p=1,2,3$ and the affine bound. Also $H_I'(u)\succeq c_6\Id$ by the preceding derivative lower estimate, valid on $J$. For each distinct normalized root $u_j$ choose a basis of $\ker H_I(u_j)$ orthonormal with respect to the positive inner product $v^*H_I'(u_j)w$. List the resulting $m$ columns in $V_I$. Their Euclidean norms are uniformly bounded above and away from zero.
+
+For columns $v,w$ associated to distinct roots $u,u'$ we have
+\begin{equation}\label{divdiff}
+  v^*\frac{H_I(u')-H_I(u)}{u'-u}w=0,
+\end{equation}
+because $v^*H_I(u)=0$ and $H_I(u')w=0$. We claim that $V_IV_I^*\succeq \delta_0\Id$ uniformly for some $\delta_0>0$.
+
+Suppose instead that a sequence of chosen bases has smallest singular value tending to zero. Order the roots with multiplicity and extract a subsequence so all $m$ roots and columns converge, and $H_I\to H$ in $C^1(J)$ by the uniform $C^2$ bounds and Arzel\`a--Ascoli. In particular $H'\succeq c_6\Id$, and every limit column is null for $H$ at its limiting root. Extract further, if needed, so the equality pattern of roots within each finite list is constant along the sequence.
+
+Group the limit columns by common limiting root $u_*$. Within each group they are orthonormal in the positive metric $H'(u_*)$: for pairs originally at the same root this is the chosen normalization; for pairs originally distinct it follows by passing to the limit in \eqref{divdiff}, using $C^1$ convergence and both roots tending to $u_*$. Thus every such group is linearly independent, even when distinct roots merge.
+
+Let $W$ be the span of the limit columns. The assumed degeneracy gives $\dim W=k<m$. The compression of $H$ to $W$ has derivative bounded below by $c_6 I_W$, and hence at most $k$ zero multiplicities on $J$. But at each distinct limiting root every associated limit column lies in its compressed kernel, and the group is independent. Summing these dimensions gives at least $m$ zero multiplicities, a contradiction. The uniform frame bound follows.
+
+If $V_j$ is the submatrix of columns at root $u_j$, the metric-orthonormal basis identity yields
+\[
+ V_jV_j^*=P_j[(P_jH_I'(u_j)P_j)|_{\operatorname{ran}P_j}]^{-1}P_j .
+\]
+To see it, express $V_j=U_jW_j$ in a Euclidean orthonormal basis $U_j$ of the kernel; the square invertible matrix $W_j$ satisfies $W_j^*(U_j^*H_I'U_j)W_j=I$, so $W_jW_j^*$ is the inverse of that compression. Because $H_I'=\ell^{2-d}F'$, the residue formula gives
+\[
+ \sum_{\alpha\in I}B_\alpha=\pi^2\ell^{2-d}V_IV_I^*.
+\]
+The uniform frame lower bound and uniform upper bounds on the $m$ column norms prove the full-matrix gap comparison in Theorem \ref{main}.
+
+\section{Geometry, local mass and spectral truncation}
+We recall the scalar geometry used here to make the quantitative argument self-contained; it is also part of the scalar precedent \cite{W}. Fix any unit vector $v$ and use the scalar Ahlfors measure $\lambda_v=v^*\Lambda v$.
+
+Every interval $[p,q]$ with endpoints in $K$ contains an open subinterval of length at least $h(q-p)$ disjoint from $K$, with fixed $h>0$. Indeed, partition into $M$ equal cells and consider their middle halves. If all meet $K$, choose one point from each; the balls of radius $(q-p)/(8M)$ centered there are disjoint, inside $B(p,2(q-p))$. Their total lower mass is at least $c8^{-d}M^{1-d}(q-p)^d$, exceeding the upper ball bound for fixed sufficiently large $M$. Thus one middle half is empty. Its containing gap is bounded with endpoints in $[p,q]$, so take $h=1/(2M)$.
+
+For any $x\in K$ and small $\rho$, choose fixed $\xi\in(0,1/2)$ such that $C\xi^d<c2^{-d}$. By the Ahlfors bounds there exists $y\in K$ with $\xi\rho<|y-x|\le\rho/2$. The porosity just proved gives a full bounded gap of length at least $h\xi\rho$ between $x$ and $y$. Its entire matrix mass lies inside $B(x,\rho)$ and by the frame estimate is bounded below by a positive multiple of $\rho^{2-d}\Id$. Together with \eqref{upper} this proves \eqref{localdual}.
+
+A maximal $\rho$-separated net of $K$ has size $\asymp\rho^{-d}$. Each net point gives a gap of length at least $h\xi\rho$ in its $\rho/2$-ball. Any such gap can be assigned only $O(1)$ net points, since they lie outside its interior and within $\rho/2$ of its endpoints. Conversely, ordered left endpoints of gaps of length at least $\rho$ are $\rho$-separated. Hence the number of such gaps is $\asymp\rho^{-d}$.
+Each gap contains between $1$ and $m$ atoms, each with trace mass comparable to $\ell^{2-d}$. The count, decreasing-order and sum estimates in the theorem now follow by inversion of the power-law count and integral comparison (the exponent $(2-d)/d>1$). This completes the proof of Theorem \ref{main}.
+
+\section{Affine coefficients and Volterra kernels}
+The affine coefficients are computable by block Laurent expansions at infinity, as is the total atomic mass. With the notation of the exterior-root proof, write $Z$ for $\mathcal H_Z=\ker D_0$ and $N_Z$ for the compressed $N$ there. Analytic elimination in $w=1/z$ near $0$ shows
+\begin{equation}\label{slope}
+ Z_1=\pi^2 P_Z N_Z^{-1}P_Z .
+\end{equation}
+In fact the $11$ inverse is $O(w)$, the invertible $D_0$ block inverse is $O(1)$, and the last Schur complement is $-wN_Z+O(w^2)$. Its inverse is $-w^{-1}N_Z^{-1}+O(1)$, while off-diagonal inverse contributions involving this term are $O(1)$ by the elimination factors $O(w)$. Thus only the kernel block contributes the slope of $G=-\pi^2F^{-1}$. Empty blocks in this formula have zero contribution. The compact atomic representation gives
+\[
+ Z_0=\lim_{x\to+\infty}(G(x)-xZ_1),\qquad
+ \mathcal M(\RR)=\lim_{x\to+\infty}x[xZ_1+Z_0-G(x)].
+\]
+For three common regimes these yield the explicit expressions
+\begin{align*}
+ C_1\succ0:\quad&
+ Z_1=Z_0=0,\quad \mathcal M(\RR)=\pi^2 C_1^{-1};\\
+ C_1=0,\ C_0\ \text{invertible}:\quad&
+ Z_1=0,\quad Z_0=-\pi^2 C_0^{-1},\\
+ &\mathcal M(\RR)=\pi^2C_0^{-1}M_0C_0^{-1};\\
+ C_1=C_0=0:\quad&
+ Z_1=\pi^2M_0^{-1},\quad Z_0=-\pi^2M_0^{-1}M_1M_0^{-1},\\
+ &\mathcal M(\RR)=\pi^2M_0^{-1}(M_2-M_1M_0^{-1}M_1)M_0^{-1}.
+\end{align*}
+These follow by the ordinary noncommuting inverse series of
+$F=zC_1+C_0-M_0/z-M_1/z^2-M_2/z^3+\cdots$.
+The last mass is positive semidefinite by the moment block Schur complement, since $\int(u+tv)^*d\Lambda(t)(u+tv)\ge0$.
+
+Define the forward matrix Laplace kernel $K_f(t)=\int e^{-tu}d\Lambda(u)$ and its reciprocal gap kernel $J_g(t)=\sum_{\alpha\text{ in bounded gaps}}e^{-t\alpha}B_\alpha$. From \eqref{ahlfors} at $L$ and \eqref{localdual} at $L$ (the finite exterior poles have fixed positive distance from $L$),
+\[
+ K_f(t)\asymp_L e^{-Lt}t^{-d}\Id,\qquad
+ J_g(t)\asymp_L e^{-Lt}t^{-(2-d)}\Id
+ \quad(t\to\infty).
+\]
+Indeed, for a positive measure $\Theta$ on $[L,U]$ with local mass near $L$ comparable in Loewner order to $\rho^\gamma\Id$, layer cake gives
+\[
+ e^{Lt}\int e^{-tu}d\Theta(u)
+ =t\int_0^\infty e^{-t\rho}\Theta([L,L+\rho])d\rho.
+\]
+The upper bound follows from the small-$\rho$ estimate and exponentially small remainder; the lower by restricting to $u-L\le 1/t$. The full inverse kernel $J(t)=\int e^{-tu}d\mathcal M(u)$ includes the explicit exterior modes, which must be subtracted if one seeks the gap asymptotic alone. Left exterior poles, where present, may dominate.
+
+For clarity, the normalization agrees with Darrow--Stepaniants \cite[Eq.~(4.8)]{DS}: their $Q_{\RR}[\Lambda](z)=-(i/\pi)\int(t-z)^{-1}d\Lambda(t)$. The matrix product identity
+\[
+ (Q_{\RR}[\Lambda]-i(C_0+C_1z)/\pi)
+ (Q_{\RR}[\mathcal M]-i(Z_0+Z_1z)/\pi)=I
+\]
+is exactly $FG=-\pi^2 I$, so both product orders hold without assuming commutativity of other matrices. Their scalar formulas and the matrix Herglotz transformation are prior; the point here is the identified fractal matrix spectrum.
+
+For example, in the generalized CM column-vector convolution model
+\[
+ y(t)=C_1x'(t)-C_0x(t)-\int_0^tK_f(t-u)x(u)\,du
+\]
+with $C_1x(0)=0$ and sufficiently regular functions whose Laplace transforms exist on a common right half-plane, the transforms satisfy $Y(s)=-F(-s)X(s)$. Consequently
+\[
+ \pi^2X(s)=G(-s)Y(s)
+ =\left[-sZ_1+Z_0+\int(s+u)^{-1}d\mathcal M(u)\right]Y(s).
+\]
+For differentiable $y$ with $y(0)=0$, the classical inverse, when $x$ exists in this class, is
+\[
+ \pi^2x(t)=-Z_1y'(t)+Z_0y(t)+\int_0^t J(t-u)y(u)\,du .
+\]
+The causal distributional version includes boundary delta terms if $y(0)\ne0$. For nonzero $C_1x(0)$ the transform uses $G(-s)(Y+C_1x(0))$. We make no unrestricted existence assertion for singular affine coefficients or arbitrary incompatible initial data.
+
+Truncating the Fourier inverse kernel to its $n$ largest internal trace masses gives a uniform operator-norm error at most the omitted trace mass on real times, by the triangle inequality. For Laplace kernels the same upper bound, times a bounded spectral exponential factor, holds on each compact time interval. The theorem determines optimal positive omitted trace mass, not the optimal error over all matrix exponential approximations.
+
+\section{A noncommuting example}
+Let $\nu$ be the standard equal-weight middle-thirds Cantor measure and set
+\[
+ d\Lambda(t)=
+ \left[I_2+\varepsilon\left(
+ t\begin{pmatrix}1&0\\0&-1\end{pmatrix}
+ +t^2\begin{pmatrix}0&1\\1&0\end{pmatrix}
+ \right)\right]d\nu(t),\qquad 0<\varepsilon<\tfrac12 .
+\]
+The density eigenvalues lie in $[1-\sqrt2\varepsilon,1+\sqrt2\varepsilon]$, so \eqref{ahlfors} follows from the Cantor Ahlfors property with $d=\log2/\log3$. For disjoint sufficiently small neighborhoods of two distinct positive support points, the ratios $\int t^2d\nu/\int t\,d\nu$ lie in the two respective disjoint neighborhoods. The traceless mass matrices have nonparallel coefficients of the two noncommuting displayed Pauli matrices, and hence do not commute. No common fixed unitary diagonalizes all $\Lambda(E)$. The theorem therefore does not reduce to a direct sum of scalar calculations.
+
+\paragraph{Scope and verification.}
+The assumption \eqref{ahlfors} is a uniform lower bound in every matrix direction; merely assuming a trace-Ahlfors measure is not enough for the proof. Infinite matrix dimension and arbitrary singular-continuous measures are outside its scope. The results concern exact mathematical kernels, not an experimental material or hardware model. The work received two internal independent mathematical audits; external peer review and priority beyond the stated search remain unconfirmed.
+
+\begin{thebibliography}{9}
+\bibitem{DS} D.~Darrow and G.~Stepaniants,
+\emph{A spectral theory of scalar Volterra equations},
+arXiv:2503.06957v3 (2026), submitted.
+\url{https://arxiv.org/abs/2503.06957}.
+\bibitem{W} M.~Withanachchi,
+\emph{Canonical Cauchy bases on Ahlfors regular sets},
+arXiv:2611.39266v1 (2026).
+\url{https://arxiv.org/abs/2611.39266}.
+\bibitem{GT} F.~Gesztesy and E.~Tsekanovskii,
+\emph{On matrix-valued Herglotz functions},
+Math.\ Nachr.\ \textbf{218} (2000), 61--138.
+\url{https://arxiv.org/abs/funct-an/9712004}.
+\bibitem{LT} C.~Liaw and S.~Treil,
+\emph{Matrix measures and finite rank perturbations of self-adjoint operators},
+J.\ Spectr.\ Theory \textbf{10} (2020), 1173--1210.
+\href{https://doi.org/10.4171/JST/324}{doi:10.4171/JST/324}.
+\bibitem{LMT} C.~Liaw, R.~T.~W.~Martin and S.~Treil,
+\emph{Matrix-valued Aleksandrov--Clark measures and Carath\'eodory angular derivatives},
+J.\ Funct.\ Anal.\ \textbf{280} (2021), 108830.
+\href{https://doi.org/10.1016/j.jfa.2020.108830}{doi:10.1016/j.jfa.2020.108830}.
+\bibitem{H} A.~Hanyga,
+\emph{On solutions of matrix-valued convolution equations, CM-derivatives and their applications in linear and nonlinear anisotropic viscoelasticity},
+Z.\ Angew.\ Math.\ Phys.\ \textbf{70} (2019), 103.
+\href{https://doi.org/10.1007/s00033-019-1146-7}{doi:10.1007/s00033-019-1146-7}.
+\bibitem{GLS} G.~Gripenberg, S.-O.~Londen and O.~Staffans,
+\emph{Volterra Integral and Functional Equations}, Cambridge University Press, 1990.
+\bibitem{SW} B.~Simon and T.~Wolff, \emph{Singular continuous spectrum under rank one perturbations and localization for random Hamiltonians},
+Comm.\ Pure Appl.\ Math.\ \textbf{39} (1986), 75--90.
+\end{thebibliography}
+\end{document}
