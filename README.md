@@ -22,6 +22,7 @@ A passing script confirms the arithmetic it tests. It does not prove a theorem a
 
 | Project | Question | Start with |
 |---|---|---|
+| [Consolidated quantum transport manuscript](quantum-wasserstein/2026-12-28-consolidated-arbitrary-spectrum-transport/README.md) | Finite-spectrum boundary for strict power lifts; arbitrary-spectrum quadratic representation and exact state-separation criteria. | [10-page PDF](quantum-wasserstein/2026-12-28-consolidated-arbitrary-spectrum-transport/manuscript.pdf) |
 | [Quantum finite-lift obstruction](quantum-wasserstein/2026-12-28-strict-exponent-finite-lift-obstruction/README.md) | For all strict finite exponent increases, exact finite cost lift iff finite spectrum; infinite necessity distinct, finite spectrum prior. | [Proof](quantum-wasserstein/2026-12-28-strict-exponent-finite-lift-obstruction/Proof.md) |
 | [Quantum metric nondegeneracy](quantum-wasserstein/2026-12-28-exact-metric-criterion/README.md) | Exact pure-state separation criterion for countable bounded quadratic, and spectral-distribution criterion for arbitrary unbounded subquadratic finite moments. | [Proofs](quantum-wasserstein/2026-12-28-exact-metric-criterion/README.md) |
 | [Quantum corrected transport with arbitrary spectra](quantum-wasserstein/2026-12-28-arbitrary-spectra-subquadratic/README.md) | Finite p-moments and any selfadjoint spectra, p≤2: corrected cost nonnegative, square-root pseudometric. Earlier finite-spectrum C14 solved elsewhere. | [Proof](quantum-wasserstein/2026-12-28-arbitrary-spectra-subquadratic/Proof.md) |

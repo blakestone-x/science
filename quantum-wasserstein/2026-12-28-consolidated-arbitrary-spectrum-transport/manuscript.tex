@@ -1,0 +1,735 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\title{The finite-spectrum boundary of quantum transport cost lifts\\
+and an exact criterion for centred transport metrics}
+\author{Independent research draft --- for mathematical review}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Finite-spectrum quantum transport cost-cone monotonicity has already
+been established in public, AI-assisted work. We study what happens
+beyond that hypothesis. For arbitrary self-adjoint operators and every
+strict finite exponent increase $0<p<q<\infty$, we prove that a single
+$p$-cost admits an exact finite sum of $q$-costs if and only if the
+original observable has finite spectrum. The obstruction works even
+when the competing observables are unbounded and noncommuting. For
+$0<p<2$, a countable positive quadratic-form lift nevertheless exists
+with bounded individual observables. Compactness of fixed-marginal
+quantum couplings then yields a finite, nonnegative centred cost on the
+finite-$p$-moment state domain, whose square root satisfies the triangle
+inequality. Finally, we identify exactly when these pseudometrics
+separate states: joint means must separate pure states for bounded
+quadratic costs; joint measurement laws must separate finite-moment
+pure states for arbitrary subquadratic costs. The finite-spectrum
+cost-cone result, classical scalar embedding results and the quadratic
+triangle theorem are credited to their predecessors.
+\end{abstract}
+
+\section{Scope and prior work}
+Let $\HH$ be a nonzero separable complex Hilbert space, and let
+$\overline{\HH}$ be its conjugate Hilbert space, identified with the
+dual Hilbert space. For a self-adjoint operator $A$ with spectral
+measure $E_A$, define the positive operator
+\begin{equation}\label{cost}
+ K_r(A)=\int_{\R^2}|x-y|^r\,
+             \dd E_A(x)\otimes\dd E_A^T(y),\qquad r>0.
+\end{equation}
+For unbounded $A$ this is joint spectral calculus, with its associated
+closed positive quadratic form. In particular, no product of
+unbounded operators on an unspecified domain is intended. We write
+$K_r(A)=|A\otimes I-I\otimes A^T|^r$ as shorthand for
+\eqref{cost}.
+
+Bunth, Pitrik, Titkos and Virosztek \cite{BPTV} define
+$\mathcal C_r(\HH)$ as finite sums of \eqref{cost} from
+\emph{finite-spectrum} observables. Their Conjecture 9 (version 3)
+asks for $\mathcal C_p\subseteq\mathcal C_q$ when
+$0<p\le q\le\infty$. The source already proves the qubit and
+qutrit cases, as well as the asymptotic operator-norm endpoint
+$q=\infty$. The remaining finite-exponent inclusion has since received
+public claimed proofs: TrueTuring PR~30875 (15 November 2026), an
+anonymous Zenodo preprint of the same date, Ma--Zhang (3 December),
+and Karahuseyinoglu (17 December) with a Lean formalization by
+kimihiro64 \cite{OQP,TrueTuring,Evidence,MaZhang,Karahuseyinoglu}.
+The current Open Quantum Problems C14 mirror records those
+predecessors and distinguishes their claims from external peer review.
+We do not claim to resolve C14 anew.
+
+The anonymous release \cite{Evidence} identifies the extension of
+inclusions and sign results to unbounded observables with finite
+moments as a further project. We prove three boundary and extension
+results in that direction. First, \emph{literal finite-sum inclusion}
+cannot extend to any infinite-spectrum observable when $p<q$;
+this is stronger than the observation that finite representations
+can sometimes fail. Second, a countable form lift to quadratic
+costs gives the nonnegativity and square-root triangle results for
+arbitrary spectra under a finite-moment hypothesis. Third, we
+give an exact nondegeneracy criterion on the appropriate state
+spaces. Wirth's quadratic triangle theorem \cite{Wirth},
+the original De Palma--Trevisan formulation \cite{DPT}, and
+classical metric geometry \cite{LRW,MN,DL,Schoenberg}
+are essential prior ingredients.
+
+\section{Exact finite lifts: an if-and-only-if theorem}
+\begin{theorem}\label{finite-thm}
+Let $A$ be an arbitrary self-adjoint operator on $\HH$ and
+$0<p<q<\infty$. There exist finitely many self-adjoint operators
+$B_1,\ldots,B_k$ on $\HH$ with
+\begin{equation}\label{exact-equality}
+ K_p(A)=\sum_{j=1}^k K_q(B_j)
+\end{equation}
+as positive quadratic forms if and only if $A$ has finite spectrum.
+In the necessity direction no boundedness, finite-spectrum or
+commutation hypothesis is imposed on the $B_j$.
+
+For $q\ge1$ the number of distinct spectral points of $A$ is
+bounded by a constant depending only on $k$ and $p/q$.
+For $0<q\le1$ a bound $2^{2^k}$ suffices.
+When $q=2$ the exact bound is $k+1$.
+\end{theorem}
+Here equality of forms means equality of form domains and
+form values. The theorem concerns exact finite sums, not their
+norm closure or the distinct definition of $\mathcal C_\infty$ in
+\cite{BPTV}. The case $p=q$ is trivial and is deliberately excluded.
+
+\subsection{A scalar cosine representation and the prior finite-spectrum case}
+The following familiar snowflake representation is restated for
+normalization and for use in the countable lift. For $0<p<q$ put
+\[
+ J_{p,q}=\int_0^\infty|\sin(s/2)|^q s^{-1-p}\dd s,\qquad
+ L_q=\frac1{2\pi}\int_0^{2\pi}|\sin\theta|^q\dd\theta,\qquad
+ \kappa_{p,q}=2^q L_qJ_{p,q}.
+\]
+These constants are strictly positive and finite: the integrand
+at zero is bounded by a constant times $s^{q-p-1}$, and at infinity
+by $s^{-1-p}$. For real $x,y$,
+\begin{equation}\label{cosine}
+ |x-y|^p=\int_Z|\cos(tx+\theta)-\cos(ty+\theta)|^q\,
+                       \dd\nu_{p,q}(t,\theta),
+ \quad
+ \dd\nu_{p,q}=\frac{t^{-1-p}\dd t\,\dd\theta}{2\pi\kappa_{p,q}},
+\end{equation}
+where $Z=(0,\infty)\times[0,2\pi)$. Indeed the cosine-difference
+identity gives $2^q|\sin(t(x-y)/2)|^q L_q$ after phase averaging,
+and substitution $s=t|x-y|$ gives \eqref{cosine}; the case $x=y$
+is immediate. This is a classical scalar snowflake mechanism,
+used in the existing C14 solutions, not a new scalar result.
+
+For a finite list of $n$ eigenvalues, apply \eqref{cosine}
+to the vector of the $M=\binom n2$ pair costs.
+An integral vector of nonnegative coordinates is exactly a finite
+conic combination of the integrand vectors. For completeness,
+write $v(z)$ for the vector of integrands, $a$ for its integral and
+$S(z)=\sum v_{il}(z)$. If $T=\sum a_{il}>0$, the measure
+$S(z)\dd\nu/T$ is a probability whose random vector $v/S$ lies in the
+simplex of pair coordinates and has barycentre $a/T$.
+An integrable finite-dimensional barycentre belongs to the
+actual convex hull of its value set, not merely its closure:
+if it is in the relative interior of the closed convex hull this
+follows from the standard relative-interior identity for convex
+sets; otherwise a supporting affine functional forces the random
+vector to lie almost surely in its proper supporting face, and
+one inducts on dimension. Carath\'eodory's theorem in the affine
+hyperplane $\sum v_{il}/S=1$ gives at most $M$ terms.
+Thus there are $\gamma_j>0$ and $(t_j,\theta_j)$ with
+\[
+ |\lambda_i-\lambda_l|^p
+   =\sum_j \gamma_j|\cos(t_j\lambda_i+\theta_j)
+                            -\cos(t_j\lambda_l+\theta_j)|^q.
+\]
+Set $B_j=\gamma_j^{1/q}\cos(t_jA+\theta_jI)$.
+Spectral calculus gives exact operator equality \eqref{exact-equality}
+because the coefficients on every spectral tensor block coincide.
+This argument works for infinite-dimensional $\HH$ if $A$ has finite
+spectrum, regardless of eigenprojection ranks. The zero cost
+requires only a zero observable. Identical observables can be
+merged by scaling if collections are regarded as sets.
+This is the known finite-spectrum direction of Theorem
+\ref{finite-thm}; the exact lift and compression already appear
+in the cited C14 predecessors.
+
+\subsection{Spectral localisation without commutation}
+\begin{lemma}\label{localization}
+Assume \eqref{exact-equality}, and let
+$\lambda_1<\cdots<\lambda_N$ be any distinct spectral points of $A$.
+There exist $b_1,\ldots,b_N\in\R^k$ such that
+\begin{equation}\label{scalar-embed}
+ |\lambda_i-\lambda_l|^p=\sum_{j=1}^k|b_{ij}-b_{lj}|^q
+ \qquad(1\le i,l\le N).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For sufficiently small $\delta>0$ choose a unit vector
+$u_i^\delta$ in the nonzero spectral projection of $A$ on
+$(\lambda_i-\delta,\lambda_i+\delta)$. The intervals are pairwise
+disjoint, but eigenvectors and finite spectral multiplicities
+are not needed. Every product $u_i^\delta\otimes\overline{u_l^\delta}$
+belongs to the form domain on the left of \eqref{exact-equality}.
+Its form value $C_{il}^\delta$ satisfies
+\[
+ C_{ii}^\delta\le(2\delta)^p,\qquad
+ C_{il}^\delta\longrightarrow|\lambda_i-\lambda_l|^p
+\]
+by joint spectral calculus on shrinking bounded rectangles.
+The assumed form equality implies
+\begin{equation}\label{prob-eq}
+ C_{il}^\delta=\sum_j
+        \mathbb E|X_{ij}^\delta-Y_{lj}^\delta|^q,
+\end{equation}
+where $X_{ij}^\delta$ has the scalar spectral law of $B_j$ in
+$u_i^\delta$, and $Y_{lj}^\delta$ independently has that of
+$B_j$ in $u_l^\delta$. These are scalar laws for a single product
+spectral measure; no joint law across different observables is used.
+The diagonal case gives
+\[
+ \mathbb E|X_{ij}^\delta-\widetilde X_{ij}^\delta|^q
+          \le (2\delta)^p
+\]
+for an independent copy. This also implies finiteness of the
+individual $q$-moment: integrate
+$|x|^q\le2^{\max(q-1,0)}(|x-y|^q+|y|^q)$ over a bounded set of
+$y$ of positive measure. Thus unbounded $B_j$ cause no domain
+difficulty.
+
+If $q\ge1$, set $m_{ij}^\delta=\mathbb E X_{ij}^\delta$.
+Conditional Jensen gives
+\[
+ \mathbb E|X_{ij}^\delta-m_{ij}^\delta|^q\le(2\delta)^p.
+\]
+The reverse triangle inequality and Minkowski in $L^q$ give
+\[
+ \left|\left(\mathbb E|X_{ij}^\delta-Y_{lj}^\delta|^q\right)^{1/q}
+                     -|m_{ij}^\delta-m_{lj}^\delta|\right|
+       \le 2(2\delta)^{p/q}.
+\]
+The individual cost roots stay bounded by \eqref{prob-eq}, so their
+$q$th powers have differences tending to zero.
+
+If $0<q\le1$, choose a real anchor $m_{ij}^\delta$ by averaging
+over the independent copy, such that
+$\mathbb E|X_{ij}^\delta-m_{ij}^\delta|^q\le(2\delta)^p+\delta$.
+No first moment is needed. The elementary inequality
+\[
+ \big||x-y|^q-|a-b|^q\big|
+           \le |x-a|^q+|y-b|^q
+\]
+then implies the same convergence of $q$th powers.
+In either case, summing over $j$ yields
+$\sum_j|m_{ij}^\delta-m_{lj}^\delta|^q\to|\lambda_i-\lambda_l|^p$.
+
+Subtract the vector $(m_{1j}^\delta)_j$ from every vector
+$(m_{ij}^\delta)_j$. The centered vectors are bounded because their
+pairwise $q$th-power sums to the first vector stay bounded.
+For any sequence $\delta\downarrow0$ a common convergent
+subsequence of these finitely many centered vectors exists in
+$\R^k$. Its limits satisfy \eqref{scalar-embed}.
+\end{proof}
+
+\subsection{A finite obstruction in every exponent regime}
+If $q\ge1$, \eqref{scalar-embed} is an isometric embedding of the
+$\alpha=p/q$ snowflake of a finite line metric into the
+$k$-dimensional normed space $\ell_q^k$. Since $0<\alpha<1$,
+Le Donne--Rajala--Walsberg's uniform cardinality theorem
+\cite[Theorem 1.1]{LRW} bounds $N$ in terms of $k$ and $\alpha$,
+independently of the particular spectral points. Arbitrarily
+large finite lists cannot exist.
+
+For $0<q\le1$ no normed-space theorem is needed. Repeated
+Erd\H{o}s--Szekeres monotone-subsequence extraction in each of the
+$k$ coordinate sequences, in order of increasing $\lambda_i$,
+finds three points coordinatewise weakly monotone (the direction
+may differ by coordinate) if $N\ge2^{2^k}+1$.
+Indeed a sequence of length $(r-1)^2+1$ has a weakly monotone
+subsequence of length $r$; iterate this bound $k$ times starting
+at $r=3$.
+For the resulting triple $i<l<m$ put
+$h=\lambda_l-\lambda_i>0$, $s=\lambda_m-\lambda_l>0$ and define
+nonnegative vectors
+$a_j=|b_{lj}-b_{ij}|$, $c_j=|b_{mj}-b_{lj}|$.
+Coordinatewise monotonicity gives
+$|b_{mj}-b_{ij}|=a_j+c_j$.
+For nonnegative vectors and $0<q\le1$, reverse Minkowski holds:
+\[
+ \left(\sum_j(a_j+c_j)^q\right)^{1/q}
+   \ge\left(\sum_j a_j^q\right)^{1/q}
+      +\left(\sum_j c_j^q\right)^{1/q}.
+\]
+To prove it, normalize each vector by its positive $q$-root,
+apply concavity of $x^q$ to their convex combination with
+weights proportional to these roots, and sum; a zero vector is
+immediate. By \eqref{scalar-embed} the inequality would imply
+\[
+ (h+s)^{p/q}\ge h^{p/q}+s^{p/q},
+\]
+a contradiction since $p/q<1$ and $h,s>0$. This proves the
+claimed bound also for $q<1$, where the target is not a normed space.
+
+For $q=2$, the strict negative type of the line kernel
+$|x-y|^p$, $0<p<2$, gives the sharper $N\le k+1$.
+Here is a direct check. With the measure $\nu_{p,2}$ in
+\eqref{cosine}, let
+$F(x)(t,\theta)=\cos(tx+\theta)-\cos\theta$
+in the real Hilbert space $L^2(Z,\nu_{p,2})$.
+Then squared distances are $|x-y|^p$.
+For real $c_i$ with $\sum_i c_i=0$,
+\[
+ \sum_{i,l}c_ic_l|\lambda_i-\lambda_l|^p
+   =-2\left\|\sum_i c_i F(\lambda_i)\right\|^2.
+\]
+If this vanishes, continuity and positive phase integration
+imply $\sum_i c_i e^{it\lambda_i}=0$ for all $t>0$.
+The entire finite exponential polynomial is zero, and its
+first $N$ derivatives at zero give an invertible Vandermonde
+system for distinct $\lambda_i$, hence $c_i=0$.
+Thus the metric points are affinely independent in any Euclidean
+realization and $N-1\le k$. Conversely their $N-1$-dimensional
+feature span supplies a quadratic lift with $N-1$ terms in the
+finite-spectrum case; this sharp finite-dimensional rank is
+already in the prior work \cite{Evidence}.
+Together with the finite-spectrum direction, these arguments
+prove Theorem \ref{finite-thm}.
+
+\section{A countable quadratic lift for arbitrary spectra}
+The finite obstruction is not a sign obstruction. We now exploit
+a countable positive form representation.
+\begin{lemma}\label{countable}
+For $0<p<2$ there exist bounded continuous real functions
+$f_1,f_2,\ldots$ on $\R$ such that
+\begin{equation}\label{countable-scalar}
+ |x-y|^p=\sum_{j=1}^\infty|f_j(x)-f_j(y)|^2
+\end{equation}
+for every real $x,y$. Each summand is nonnegative.
+Consequently $K_p(A)$ is the monotone positive-form limit of the
+bounded costs $\sum_{j\le N}K_2(f_j(A))$ for every self-adjoint $A$.
+\end{lemma}
+\begin{proof}
+Use the feature $F(x)$ above, for which
+$\|F(x)-F(y)\|_2^2=|x-y|^p$ and $\|F(x)\|_2^2=|x|^p$.
+Partition $Z$ into countably many strips whose $t$-coordinates
+are finite intervals bounded away from zero. Each has finite
+$\nu_{p,2}$ measure. Choose a real orthonormal basis of each
+strip's $L^2$ space and extend by zero. Their union is a countable
+orthonormal basis $(e_j)$ of the full space; each $e_j$ has finite
+$L^1$ norm. Put $f_j(x)=\langle F(x),e_j\rangle$.
+It is continuous by the feature-distance identity and bounded by
+$2\|e_j\|_1$. Parseval proves \eqref{countable-scalar}.
+Joint tensor spectral calculus and ordinary monotone convergence
+give the form statement, including equality of the resulting
+nonnegative extended form values.
+\end{proof}
+For $p=2$ a convenient bounded monotone approximation uses
+$c_N(x)=\max(-N,\min(x,N))$: $|c_N(x)-c_N(y)|$ is increasing
+in $N$ and tends to $|x-y|$, because for $x\ge y$ the difference
+is the length of $[y,x]\cap[-N,N]$.
+
+\section{Corrected costs and the square-root triangle}
+Let $\mathcal A=(A_1,\ldots,A_m)$ be a finite family of arbitrary
+self-adjoint observables and let $0<p\le2$. Define
+\[
+ \mathcal S_p=\{\rho\text{ density operator}:
+              \Tr(\rho|A_k|^p)<\infty\text{ for every }k\},
+\]
+where the traces are nonnegative spectral expectations.
+For $\rho,\sigma\in\mathcal S_p$ let $\Gamma(\rho,\sigma)$ be
+the density operators on $\HH\otimes\overline{\HH}$ with
+marginals $\rho,\sigma^T$ (the reversed source convention is
+equivalent by symmetry). Write
+\[
+ m_p(\rho,\sigma)=\inf_{\Pi\in\Gamma(\rho,\sigma)}
+       \sum_k\Tr(\Pi K_p(A_k)),
+ \qquad
+ e_p(\rho,\sigma)=m_p(\rho,\sigma)
+                 -\tfrac12m_p(\rho,\rho)-\tfrac12m_p(\sigma,\sigma).
+\]
+Here a trace with unbounded positive cost is its spectral integral.
+All full costs are finite under the stated moment condition, since
+$|x-y|^p\le2^{\max(p-1,0)}(|x|^p+|y|^p)$ and the joint spectral
+marginals are fixed.
+
+\begin{lemma}\label{compact}
+For fixed density marginals on separable Hilbert spaces,
+$\Gamma(\rho,\sigma)$ is trace-norm compact.
+If $C_N$ are bounded positive increasing costs whose trace values
+increase pointwise on $\Gamma$ to $c(\Pi)$, then
+\[
+ \min_{\Pi\in\Gamma}\Tr(\Pi C_N)\ \uparrow\
+                   \min_{\Pi\in\Gamma}c(\Pi).
+\]
+\end{lemma}
+\begin{proof}
+Choose finite-rank projections $P,Q$ on the factors with total
+marginal mass outside them at most $\eta$. For $R=P\otimes Q$,
+every coupling has $\Tr((I-R)\Pi)\le\eta$.
+Hilbert--Schmidt factorization of
+$\Pi-R\Pi R=(I-R)\Pi+R\Pi(I-R)$ gives
+$\|\Pi-R\Pi R\|_1\le2\sqrt{\eta}$.
+Finite-dimensional positive compressions of trace at most one
+form a compact set, hence the couplings are totally bounded.
+They are trace-norm closed by contractivity of partial trace
+and closedness of the positive cone, hence compact.
+
+The bounded-cost minima $a_N$ increase to $a_*\le\inf c$.
+Extract a trace-norm convergent subsequence of their minimizers,
+with limit $\Pi_*$. For every fixed $J$,
+$\Tr(\Pi_*C_J)\le a_*$ by bounded-cost continuity and monotonicity.
+Taking the supremum over $J$ gives $c(\Pi_*)\le a_*$, proving
+the claimed equality and attainment.
+\end{proof}
+
+\begin{theorem}\label{pseudo}
+For every finite family $\mathcal A$ and $0<p\le2$ as above,
+$e_p$ is nonnegative and finite on $\mathcal S_p^2$.
+The function $W_p^\natural=\sqrt{e_p}$ is a pseudometric
+on $\mathcal S_p$.
+\end{theorem}
+\begin{proof}
+For $p<2$, apply Lemma \ref{countable} separately to each
+observable and sum the bounded initial terms to produce
+$C_N=\sum_{k,j\le N}K_2(f_j(A_k))$. Their traces increase
+to the full cost for every coupling by scalar spectral monotone
+convergence. For $p=2$ use the bounded clipping approximation
+above. Lemma \ref{compact} shows convergence of each uncorrected
+optimal value, including both self values. For every bounded
+finite quadratic approximation, Wirth's triangle theorem
+\cite[Corollary 2.14]{Wirth} proves nonnegativity and triangle
+inequality of the square root of its centred cost. The three
+uncorrected optimal values converge finitely, so their
+corrected difference converges. Take limits in nonnegativity,
+symmetry, zero diagonal and triangle inequality. The corrected
+differences need not themselves be monotone.
+\end{proof}
+
+In the notation of \cite{BPTV},
+$e_p=d_{\mathcal A,p}^{\max(p,1)}$; thus the exponent
+$\max(p,1)/2$ of that divergence is a pseudometric.
+We are not asserting triangle inequality for the original
+subquadratic root; the source has counterexamples.
+Nonnegativity for $p>2$ fails already for pure qutrit states in
+\cite[Proposition 3]{BPTV}. Finite-spectrum sign and quasi-triangle
+results also appear in \cite{Evidence}. The statement here covers
+arbitrary and possibly unbounded spectra with the stated moments.
+
+\section{When does the pseudometric distinguish states?}
+\begin{theorem}\label{metric-bounded}
+For a finite family of bounded self-adjoint observables
+$x_1,\ldots,x_m$ on a separable Hilbert space, the corrected
+quadratic Wasserstein divergence is a metric on density
+operators if and only if the joint mean map
+\[
+ |u\rangle\langle u|\ \longmapsto\
+       (\langle u,x_k u\rangle)_{k=1}^m
+\]
+is injective on pure-state rays.
+\end{theorem}
+\begin{theorem}\label{metric-subquadratic}
+For the family $\mathcal A$ and $0<p<2$ in Theorem
+\ref{pseudo}, $W_p^\natural$ is a metric on $\mathcal S_p$
+if and only if the full spectral outcome probability laws
+of the observables $A_k$ distinguish pure states belonging
+to $\mathcal S_p$.
+\end{theorem}
+The second criterion involves entire measurement laws rather than
+just means. We do not assert the necessity/sufficiency theorem
+for unbounded quadratic observables at $p=2$.
+
+\subsection{A zero-cost intertwining lemma without unbounded inverses}
+For two density operators let $P=\supp\rho$ and $Q=\supp\sigma$.
+The De Palma--Trevisan correspondence \cite[Proposition 2]{DPT}
+associates a coupling with a normal dual unital completely
+positive map between the support algebras. In the orientation
+convenient here, take $\Phi:\mathbb B(P\HH)\to\mathbb B(Q\HH)$
+with $\Phi_*(\sigma_Q)=\rho_P$ and a Kraus family
+$w_j:Q\HH\to P\HH$ satisfying
+$\sum_j w_j^*w_j=I_Q$ strongly and
+$\sum_j w_j\sigma_Qw_j^*=\rho_P$.
+Here $\rho_P,\sigma_Q$ are faithful on their support spaces.
+
+For one bounded observable $x$, the corrected quadratic
+objective evaluated at a coupling is
+\begin{equation}\label{kms}
+ \|x_P\|_{\rho_P,\mathrm{KMS}}^2+
+ \|x_Q\|_{\sigma_Q,\mathrm{KMS}}^2
+       -2\langle\Phi(x_P),x_Q\rangle_{\sigma_Q,\mathrm{KMS}},
+ \quad x_P=PxP|_{P\HH},\ x_Q=QxQ|_{Q\HH}.
+\end{equation}
+Indeed the raw terms contain second moments $\Tr\rho x^2$,
+$\Tr\sigma x^2$; these cancel the corresponding canonical
+purification self-costs, leaving \eqref{kms}.
+The self-cost is minimized by canonical purification, equivalently
+the identity transport on the support; this follows from the
+nonnegative quadratic expression in \cite{DPT,Wirth}. In
+particular, one must not replace $Px^2P$ by $(PxP)^2$ before the
+cancellation. The same purification minimizes every bounded
+quadratic self-cost simultaneously.
+
+\begin{lemma}\label{intertwine}
+If \eqref{kms} equals zero then
+$w_jx_Q=x_Pw_j$ for all Kraus operators $w_j$.
+\end{lemma}
+\begin{proof}
+By Douglas factorization \cite{Douglas},
+$w_j\sigma_Q^{1/2}=\rho_P^{1/2}D_j$
+for a contraction $D_j:Q\HH\to P\HH$, since
+$w_j\sigma_Qw_j^*\le\rho_P$.
+In Wirth's integral representation
+\cite[Theorem 2.7 and Lemma 2.3]{Wirth}, the $j$th component
+of the map $R$ sends $Y=X\rho_P^{1/2}$ to
+$Xw_j\sigma_Q^{1/2}=YD_j$.
+Such $Y$ are dense in the Hilbert--Schmidt class on the support,
+so the component is $Y\mapsto YD_j$ throughout.
+The other map $L$ has component $Y\mapsto w_jY$.
+
+Wirth's nonnegative integral vanishes by hypothesis. Since its
+density $2/\cosh(2\pi t)$ is strictly positive,
+continuity in $t$ gives for every real $t$ and every $j$
+\[
+ w_j\sigma_Q^{1/4+it}x_Q\sigma_Q^{1/4-it}
+   =\rho_P^{1/4+it}x_P\rho_P^{1/4-it}D_j .
+\]
+Both sides, with $1/4+it$ replaced by $z$ and $1/4-it$ by
+$1/2-z$, are operator-norm holomorphic on
+$0<\Re z<1/2$: on compact substrips spectral powers and their
+derivatives are uniformly bounded, because the powers' positive
+real parts control $\lambda^z(\log\lambda)^r$ near zero.
+The identity theorem, applied to matrix elements, extends the
+identity to this strip. Let real $z\downarrow0$.
+Faithfulness on the supports implies $\rho_P^z\to I_P$ and
+$\sigma_Q^z\to I_Q$ strongly; the powers with exponent
+$1/2-z$ converge in operator norm to the square roots.
+Consequently
+\[
+ w_j x_Q\sigma_Q^{1/2}
+     =x_P\rho_P^{1/2}D_j=x_P w_j\sigma_Q^{1/2}.
+\]
+The range of $\sigma_Q^{1/2}$ is dense; the operators on either
+side are bounded, proving the assertion without an inverse of
+$\rho_P$ or $\sigma_Q$.
+\end{proof}
+
+\subsection{Proof of Theorem \ref{metric-bounded}}
+For pure marginals the sole coupling is their product. Its
+corrected cost squared in the quadratic convention equals
+the sum of squared differences of the scalar means.
+This proves necessity.
+
+For sufficiency, compactness in Lemma \ref{compact} gives an
+optimal coupling. If the corrected total cost is zero, each of
+its individual bounded quadratic corrected objectives is
+nonnegative by Wirth and hence zero.
+Lemma \ref{intertwine} applies to every observable.
+
+On any nonzero closed subspace $S\subseteq\HH$ the commutant
+of the compressed family $\{x_k|_S\}$, where compression is
+intended, consists of scalars. Indeed a self-adjoint operator
+in this commutant generates a unitary group preserving all
+joint means on the unit sphere of $S$. Pure-state separation
+forces each such unitary to preserve every ray, hence to
+be scalar (apply it to two independent vectors and their sum).
+Differentiation at zero proves the self-adjoint operator scalar;
+real and imaginary parts give the full commutant statement.
+
+The intertwiners imply $w_j^*w_j=c_j I_Q$ and
+$w_jw_j^*=d_j I_P$. For a nonzero $w_j$, both constants are
+positive and $c_j=d_j$ by associativity of
+$(w_jw_j^*)w_j=w_j(w_j^*w_j)$.
+Thus $w_j/\sqrt{c_j}$ is an onto isometry between supports.
+It preserves all means and therefore sends each unit vector
+to its same ambient ray. It follows that $P=Q$ and every
+$w_j$ is a scalar multiple of $I_P$, including zero Kraus
+operators. Since their squared scalars sum to one,
+$\rho=\sum_jw_j\sigma w_j^*=\sigma$.
+Together with the prior triangle theorem this proves
+Theorem \ref{metric-bounded}.
+\begin{remark}
+Pure-state informational completeness is strictly weaker than
+linear informational completeness of mixed states in dimension
+at least three. For example, let $T$ be a full-rank traceless
+Hermitian matrix and take a basis of the real space orthogonal
+to $I,T$. States $I/d\pm\epsilon T$ have identical means for
+small positive $\epsilon$, while a nonzero difference of two
+pure projectors has rank at most two and cannot be a multiple
+of $T$. Thus pure states are separated.
+\end{remark}
+
+\subsection{Proof of Theorem \ref{metric-subquadratic}}
+We use the countable bounded feature observables $f_j(A_k)$
+from Lemma \ref{countable}. For a fixed coupling, its full
+raw cost is the sum of their raw costs.
+The canonical purification minimizes each individual
+quadratic self-cost simultaneously, so each full self minimum
+equals the sum of its individual self minima, by monotone
+convergence. An optimal coupling for the full cost exists
+by Lemma \ref{compact}. Since raw and self costs are finite
+on $\mathcal S_p$, its corrected cost is the sum of all
+individual nonnegative corrected quadratic objectives.
+Thus zero total implies every feature's corrected objective
+is zero, and Lemma \ref{intertwine} applies to all feature
+observables.
+
+We first show that the feature means for one observable
+recover its entire outcome law. For two probability measures
+$\mu,\nu$ on $\R$, suppose
+$\int f_j\,\dd\mu=\int f_j\,\dd\nu$ for every $j$.
+On any finite-measure strip used in Lemma \ref{countable}, the
+bounded function
+\[
+ G(t,\theta)=\int[\cos(tx+\theta)-\cos\theta]\,
+                       \dd(\mu-\nu)(x)
+\]
+lies in $L^2$ of that strip.
+Its inner product with every strip basis vector is zero
+by Fubini (the basis vector is $L^1$ on the strip).
+Hence $G=0$ almost everywhere on all strips.
+Continuity of characteristic functions and positivity of the
+density imply $G=0$ for every $t>0$ and $\theta$.
+The real and imaginary parts of the characteristic-function
+difference vanish; uniqueness of characteristic functions
+gives $\mu=\nu$. Conversely equal laws have equal feature
+means. This argument does not require any moment of either
+measure, an important point when interpreting an output ray.
+
+Necessity now follows for pure states of finite $p$-moment:
+equal measurement laws give equal feature means, hence zero
+individual corrected pure costs, and therefore zero total.
+For sufficiency assume these laws separate pure states in
+$\mathcal S_p$. In the support of any state
+$\rho\in\mathcal S_p$, the normalized finite span of positive
+eigenvalue eigenvectors consists of finite-moment rays and
+is dense on the unit sphere. Indeed
+\[
+ \rho=\sum_i\lambda_i|e_i\rangle\langle e_i|,\quad
+ \lambda_i>0,\qquad
+ \sum_i\lambda_i\||A_k|^{p/2}e_i\|^2<\infty ,
+\]
+so each $e_i$ belongs to the form domain for every $k$,
+and those domains are linear.
+
+A unitary on the support commuting with every compressed
+feature observable preserves their means. In particular it
+preserves full outcome laws on those dense finite-moment
+rays, by the recovery argument. The image ray therefore
+also has finite $p$-moments and must be the same ray.
+Continuity and density imply that the unitary preserves all
+rays on the support, hence is scalar. Applying this to
+exponentials of self-adjoint commutant elements proves
+scalar commutants exactly as before.
+
+For a zero corrected cost the feature intertwiners now
+make every nonzero normalized Kraus operator an onto
+isometry between the supports. On a dense set of finite-moment
+pure rays it preserves the feature means and hence the
+entire laws; its image ray has finite moments and therefore
+is the same ambient ray. As above, density and surjectivity
+identify the supports and make every Kraus operator scalar.
+Thus $\rho=\sigma$, proving Theorem \ref{metric-subquadratic}.
+
+\section{Concluding scope}
+The finite-sum cost inclusion for finite spectra is a prior
+result, not the contribution here. The first theorem identifies
+its exact boundary for every strict finite exponent increase:
+no infinite-spectrum observable admits such an exact finite
+lift, even using arbitrary unbounded observables. The countable
+quadratic form lift is a natural alternative in the subquadratic
+range and makes the corrected cost well defined for finite-moment
+states. The metric criteria characterize precisely the role of
+pure-state tomography. None of these statements changes the
+source definition of $\mathcal C_\infty$, and no claim is made
+about physical device implementation or about the unbounded
+quadratic nondegeneracy problem.
+
+\begin{thebibliography}{99}
+\bibitem{BPTV}
+G. Bunth, J. Pitrik, T. Titkos and D. Virosztek,
+\emph{Wasserstein distances and divergences of order $p$ by
+quantum channels}, arXiv:2501.08066v3 (27 April 2026),
+especially Section 4, Conjecture 9 and Proposition 15.
+\url{https://arxiv.org/abs/2501.08066}
+
+\bibitem{DPT}
+G. De Palma and D. Trevisan,
+\emph{Quantum optimal transport with quantum channels},
+Ann. Henri Poincar\'e 22 (2021), 3199--3234,
+arXiv:1911.00803.
+\url{https://arxiv.org/abs/1911.00803}
+
+\bibitem{Wirth}
+M. Wirth, \emph{Triangle Inequality for a Quantum Wasserstein
+Divergence}, arXiv:2511.20450v1 (25 November 2025),
+Theorem 2.7 and Corollary 2.14.
+\url{https://arxiv.org/abs/2511.20450}
+
+\bibitem{LRW}
+E. Le Donne, T. Rajala and E. Walsberg,
+\emph{Isometric embeddings of snowflakes into finite-dimensional
+Banach spaces}, arXiv:1609.03377 (2016), Theorem 1.1.
+\url{https://arxiv.org/abs/1609.03377}
+
+\bibitem{Schoenberg}
+I. J. Schoenberg, \emph{Metric spaces and positive definite
+functions}, Trans. Amer. Math. Soc. 44 (1938), 522--536.
+
+\bibitem{MN}
+M. Mendel and A. Naor, snowflake embedding result,
+Remark 5.10 as cited in \cite{Evidence}.
+The scalar snowflake method used here is classical.
+
+\bibitem{DL}
+M. M. Deza and M. Laurent, \emph{Geometry of Cuts and
+Metrics}, Springer, 1997, Section 7.1 (Ball's compression).
+
+\bibitem{Douglas}
+R. G. Douglas, \emph{On majorization, factorization, and
+range inclusion of operators on Hilbert space},
+Proc. Amer. Math. Soc. 17 (1966), 413--415.
+
+\bibitem{OQP}
+Open Quantum Problems, C14, current mirror entry,
+reviewed 18 December 2026.
+\url{https://open-quantum-problems.vercel.app/p/C14}
+Literature-review catalogue, not external peer review.
+
+\bibitem{TrueTuring}
+the-omega-institute/trureturing,
+public pull request 30875, merged 15 November 2026,
+with algebraic-tensor Lean encoding of finite-exponent inclusion.
+\url{https://github.com/the-omega-institute/trureturing/pull/30875}
+
+\bibitem{Evidence}
+\emph{Quantum transport cost cones: exponent monotonicity,
+sharp operator-norm approximation and the sign of the centred
+cost}, anonymous public preprint, version 0.1.0-candidate
+(15 November 2026), DOI 10.5281/zenodo.24261889,
+associated research release and further project 4.
+\url{https://evidencepress.org/releases/quantum-transport-cost-cones/}
+
+\bibitem{MaZhang}
+Ma and Zhang, Zenodo preprint on cost-cone nesting and
+generator counts (3 December 2026),
+DOI 10.5281/zenodo.24768016.
+
+\bibitem{Karahuseyinoglu}
+O. Karahuseyinoglu, public manuscript associated with
+Open Quantum Problems issue 153 (17 December 2026),
+with contributions of kimihiro64 to full Lean formalization;
+links and chronology in \cite{OQP}.
+\end{thebibliography}
+\end{document}
