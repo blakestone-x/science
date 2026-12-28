@@ -1,0 +1,7 @@
+# Stationary fractional delay processes: covariance and exact inverse-law theorem
+
+For an exponentially stable real affine scalar fractional delay equation with arbitrary compactly supported finite signed delay measure: (A) all-H full even-power covariance expansion, precise negative rough-regime tail and zero total covariance when H<1/2; (B) exact identification of H, noise amplitude, delay measure and affine intercept from the full stationary Gaussian law; (C) explicit sine-Cesàro inversion for an unknown finite number of delays. No finite-data, laboratory, device or stability-outside-assumptions claim.
+
+Source [Guinea Juliá–Roux, arXiv:2609.07524v1](https://arxiv.org/abs/2609.07524v1), final DOI [10.1016/j.chaos.2026.119574](https://doi.org/10.1016/j.chaos.2026.119574). Its Proposition 6/Corollary 2 already establishes H>1/2 leading covariance; Proposition 7 already provides the finite discrete all-H spectral formula. Classical fractional OU, wavelet cancellation, stable factor uniqueness and delay estimation prior credited. New conditional distributed-measure and constructive inverse-law scope, not a new named conjecture resolution.
+
+[Full proof](Proof.md) · [Independent mathematical audit](Audit-1.md) · [Second independent audit](Audit-2.md) · [Director review](Audit-Director.md). AI-assisted, internally audited; external priority provisional. Not peer reviewed, no hardware validation.
