@@ -1,0 +1,10 @@
+{ name: 'wide', T: 50, maxCoefficientError: 2.220446049250313e-16 }
+{ name: 'wide', T: 500, maxCoefficientError: 2.220446049250313e-16 }
+{ name: 'wide', T: 5000, maxCoefficientError: 1.1102230246251565e-16 }
+{ name: 'narrow', T: 50, maxCoefficientError: 0.00016951589681019064 }
+{ name: 'narrow', T: 500, maxCoefficientError: 2.220446049250313e-16 }
+{
+  name: 'narrow',
+  T: 5000,
+  maxCoefficientError: 1.1102230246251565e-16
+}

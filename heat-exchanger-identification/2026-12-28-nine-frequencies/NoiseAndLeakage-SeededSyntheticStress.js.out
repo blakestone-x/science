@@ -1,0 +1,94 @@
+{
+  name: 'wide',
+  stats: [
+    {
+      noise: 0.00001,
+      median: 0.00008134080771438068,
+      p90: 0.0003317594394692813,
+      max: 0.0004495585832464677
+    },
+    {
+      noise: 0.0001,
+      median: 0.0016533755784325366,
+      p90: 0.003430036242125567,
+      max: 0.004016700430442777
+    },
+    {
+      noise: 0.001,
+      median: 0.009505500358340191,
+      p90: 0.02730380377791497,
+      max: 0.032769493117427606
+    },
+    {
+      noise: 0.01,
+      median: 0.11170921482369006,
+      p90: 0.19846647338716905,
+      max: 0.48926859023139313
+    }
+  ]
+}
+{
+  name: 'narrow',
+  stats: [
+    {
+      noise: 0.00001,
+      median: 0.004202726564215387,
+      p90: 0.00822139282806289,
+      max: 0.01015058208542674
+    },
+    {
+      noise: 0.0001,
+      median: 0.05771331883423575,
+      p90: 0.1167207985920341,
+      max: 0.1701375108765012
+    },
+    {
+      noise: 0.001,
+      median: 0.5296668793374967,
+      p90: 4.125076370578286,
+      max: 4.539952834038258
+    },
+    {
+      noise: 0.01,
+      median: 0.6428571428571428,
+      p90: 4.714285714285714,
+      max: 4.714285714285714
+    }
+  ]
+}
+{
+  name: 'wide',
+  T: 50,
+  maxComplexAbsError: 0.11926377769349547,
+  maxRelativeParameterError: 0.47092623381200094
+}
+{
+  name: 'wide',
+  T: 500,
+  maxComplexAbsError: 0.010809189550007517,
+  maxRelativeParameterError: 0.08414650886464359
+}
+{
+  name: 'wide',
+  T: 5000,
+  maxComplexAbsError: 0.0010867366920056967,
+  maxRelativeParameterError: 0.019319542976501625
+}
+{
+  name: 'narrow',
+  T: 50,
+  maxComplexAbsError: 0.9094292552109574,
+  maxRelativeParameterError: 4.714285714285714
+}
+{
+  name: 'narrow',
+  T: 500,
+  maxComplexAbsError: 0.01603357326028878,
+  maxRelativeParameterError: 2.0769230769230766
+}
+{
+  name: 'narrow',
+  T: 5000,
+  maxComplexAbsError: 0.0076288934362196805,
+  maxRelativeParameterError: 2.0769230769230766
+}
